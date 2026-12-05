@@ -208,7 +208,7 @@ export default function SatelliteAIPage() {
         </section>
 
         <footer className="mt-16 border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
-          © {new Date().getFullYear()} Saleek Ali Vallikkad
+          © 2026 Saleek Ali Vallikkad
         </footer>
 
       </div>
