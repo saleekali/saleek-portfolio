@@ -17,6 +17,7 @@ const projects = [
       "Developed a satellite image-processing system to identify cloud-covered regions, generate cloud masks and reconstruct affected areas. Includes a FastAPI backend for image uploads and analysis. A sample execution reported 4.52% cloud coverage, a 95.48 quality score and a TRANSMIT decision.",
     tags: ["Python", "NumPy", "OpenCV", "Rasterio", "FastAPI", "Image Processing"],
     featured: true,
+    projectUrl: "/projects/satellite-ai",
   },
   {
     number: "03",
@@ -496,7 +497,7 @@ export default function Home() {
         {/* Footer */}
         <footer className="border-t border-white/10 px-6 py-8">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center text-sm text-slate-500 sm:flex-row">
-            <p>© {new Date().getFullYear()} Saleek Ali Vallikkad. All rights reserved.</p>
+            <p>© 2026 Saleek Ali Vallikkad. All rights reserved.</p>
             <div className="flex gap-5">
               <a
                 href="https://github.com/saleekali"

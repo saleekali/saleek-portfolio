@@ -38,7 +38,6 @@ export default function SatelliteAIPage() {
     <main className="min-h-screen bg-[#080b12] px-6 py-16 text-white">
       <div className="mx-auto max-w-6xl">
 
-        {/* Back navigation */}
         <Link
           href="/"
           className="mb-10 inline-block text-cyan-400 transition hover:text-cyan-300"
@@ -46,7 +45,6 @@ export default function SatelliteAIPage() {
           ← Back to Portfolio
         </Link>
 
-        {/* Project introduction */}
         <section className="mb-14">
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-cyan-400">
             Artificial Intelligence
@@ -78,7 +76,6 @@ export default function SatelliteAIPage() {
           </p>
         </section>
 
-        {/* Project workflow */}
         <section className="mb-16">
           <div className="mb-8">
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-400">
@@ -127,7 +124,6 @@ export default function SatelliteAIPage() {
           </div>
         </section>
 
-        {/* API performance */}
         <section className="mb-16 rounded-2xl border border-slate-700 bg-slate-900/60 p-7 md:p-9">
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-400">
             Sample Execution
@@ -145,27 +141,17 @@ export default function SatelliteAIPage() {
 
           <div className="grid gap-6 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-700 bg-slate-800/60 p-6">
-              <p className="text-sm text-slate-400">
-                Cloud Coverage
-              </p>
-              <p className="mt-3 text-3xl font-bold text-cyan-400">
-                4.52%
-              </p>
+              <p className="text-sm text-slate-400">Cloud Coverage</p>
+              <p className="mt-3 text-3xl font-bold text-cyan-400">4.52%</p>
             </div>
 
             <div className="rounded-xl border border-slate-700 bg-slate-800/60 p-6">
-              <p className="text-sm text-slate-400">
-                Quality Score
-              </p>
-              <p className="mt-3 text-3xl font-bold text-cyan-400">
-                95.48
-              </p>
+              <p className="text-sm text-slate-400">Quality Score</p>
+              <p className="mt-3 text-3xl font-bold text-cyan-400">95.48</p>
             </div>
 
             <div className="rounded-xl border border-slate-700 bg-slate-800/60 p-6">
-              <p className="text-sm text-slate-400">
-                Processing Decision
-              </p>
+              <p className="text-sm text-slate-400">Processing Decision</p>
               <p className="mt-3 text-3xl font-bold text-emerald-400">
                 TRANSMIT
               </p>
@@ -177,11 +163,8 @@ export default function SatelliteAIPage() {
           </p>
         </section>
 
-        {/* Technologies */}
         <section className="mb-16">
-          <h2 className="mb-6 text-3xl font-bold">
-            Technologies Used
-          </h2>
+          <h2 className="mb-6 text-3xl font-bold">Technologies Used</h2>
 
           <div className="flex flex-wrap gap-3">
             {technologies.map((technology) => (
@@ -195,28 +178,35 @@ export default function SatelliteAIPage() {
           </div>
         </section>
 
-        {/* GitHub */}
+        {/* Project links */}
         <section className="rounded-2xl border border-cyan-900/60 bg-gradient-to-br from-slate-900 to-slate-950 p-8">
           <h2 className="mb-3 text-2xl font-bold">
             Explore the Project
           </h2>
 
           <p className="mb-6 text-slate-400">
-            Explore my GitHub profile for more of my data science
-            and AI projects.
+            Explore the project repository for its source code and implementation.
           </p>
 
-          <a
-            href="https://github.com/saleekali"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold text-cyan-400 transition hover:text-cyan-300"
-          >
-            Explore on GitHub ↗
-          </a>
+          <div className="flex flex-wrap gap-6">
+            <a
+              href="https://github.com/saleekali/satellite-ai-cloud-removal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-semibold text-cyan-400 transition hover:text-cyan-300"
+            >
+              View Source Code on GitHub ↗
+            </a>
+
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 font-semibold text-slate-300 transition hover:text-white"
+            >
+              Back to Portfolio →
+            </Link>
+          </div>
         </section>
 
-        {/* Footer */}
         <footer className="mt-16 border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
           © {new Date().getFullYear()} Saleek Ali Vallikkad
         </footer>
