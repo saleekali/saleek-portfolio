@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -44,15 +45,8 @@ const projects = [
     category: "CLOUD & DATA ENGINEERING",
     title: "AWS Clickstream Data Pipeline & Analytics",
     description:
-      "Implemented an end-to-end clickstream analytics workflow for AnyCompany Café using EC2, Apache, CloudWatch Logs, Logs Insights, CloudWatch Dashboards and Amazon S3. Analyzed simulated website activity and geographic request patterns.",
-    tags: [
-      "AWS EC2",
-      "Apache",
-      "CloudWatch",
-      "Logs Insights",
-      "Amazon S3",
-      "IAM",
-    ],
+      "An end-to-end clickstream analytics workflow for AnyCompany Café using EC2, Apache, CloudWatch Logs, Logs Insights, CloudWatch Dashboards and Amazon S3. Analyzed simulated website activity and geographic request patterns.",
+    tags: ["AWS EC2", "Apache", "CloudWatch", "Logs Insights", "Amazon S3", "IAM"],
     github: "https://github.com/saleekali/aws-clickstream-data-analytics",
   },
   {
@@ -93,485 +87,470 @@ const projects = [
 
 const skillGroups = [
   {
+    number: "01",
     title: "Programming & Data",
+    description: "Working with data, code and databases.",
     skills: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL"],
   },
   {
+    number: "02",
     title: "AI & Machine Learning",
+    description: "Building intelligent and vision-based systems.",
     skills: ["Machine Learning", "Computer Vision", "YOLOv3", "OpenCV"],
   },
   {
+    number: "03",
     title: "Data Science",
+    description: "Turning raw data into meaningful insights.",
     skills: ["Data Cleaning", "EDA", "Statistics", "Data Integration"],
   },
   {
+    number: "04",
     title: "Cloud & Development",
-    skills: [
-      "AWS EC2",
-      "AWS S3",
-      "CloudWatch",
-      "FastAPI",
-      "Git",
-      "GitHub",
-    ],
+    description: "Developing and deploying practical solutions.",
+    skills: ["AWS EC2", "AWS S3", "CloudWatch", "FastAPI", "Git", "GitHub"],
   },
+];
+
+const navigation = [
+  ["About", "#about"],
+  ["Experience", "#experience"],
+  ["Projects", "#projects"],
+  ["Skills", "#skills"],
+  ["Education", "#education"],
+  ["Contact", "#contact"],
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#07090d] text-white">
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-        <div className="absolute -left-48 top-20 h-[500px] w-[500px] rounded-full bg-cyan-500/[0.08] blur-[150px]" />
-        <div className="absolute -right-48 top-[650px] h-[500px] w-[500px] rounded-full bg-blue-600/[0.08] blur-[150px]" />
-      </div>
+    <main id="home" className="site-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <div className="ambient ambient-three" />
+      <div className="grid-overlay" />
 
-      <div className="relative z-10">
-        {/* Navigation */}
-        <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#07090d]/85 backdrop-blur-2xl">
-          <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-            <Link href="#home" className="text-xl font-black tracking-tight">
-              SALEEK<span className="text-cyan-400">.</span>
-            </Link>
+      <header className="site-header">
+        <nav className="nav-container">
+          <Link href="#home" className="brand" aria-label="Saleek home">
+            SALEEK<span>.</span>
+          </Link>
 
-            <div className="hidden items-center gap-7 text-sm text-slate-400 md:flex">
-              {["About", "Experience", "Projects", "Skills", "Education"].map(
-                (item) => (
-                  <Link
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
-                    className="transition hover:text-cyan-300"
-                  >
-                    {item}
-                  </Link>
-                )
-              )}
-            </div>
-
-            <a
-              href="mailto:saleekalig@gmail.com"
-              className="rounded-full border border-cyan-400/40 px-5 py-2.5 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-black"
-            >
-              LET'S TALK ↗
-            </a>
-          </nav>
-        </header>
-
-        {/* Hero */}
-        <section
-          id="home"
-          className="mx-auto grid min-h-[720px] max-w-7xl items-center gap-16 px-6 py-24 md:grid-cols-[1.2fr_0.8fr]"
-        >
-          <div>
-            <div className="mb-9 inline-flex items-center gap-3 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-2 text-xs text-cyan-200">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              M.Sc. DATA SCIENCE · GERMANY
-            </div>
-
-            <p className="mb-5 text-xs font-bold tracking-[0.35em] text-slate-500">
-              HELLO, I'M
-            </p>
-
-            <h1 className="text-5xl font-black leading-[1.08] tracking-[-0.05em] sm:text-7xl lg:text-[88px]">
-              Saleek Ali
-              <span className="block bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
-                Vallikkad.
-              </span>
-            </h1>
-
-            <h2 className="mt-8 text-xl font-semibold text-slate-200 sm:text-2xl">
-              AI/ML Engineer <span className="text-cyan-400">·</span> Data
-              Science
-            </h2>
-
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-400">
-              I build intelligent applications and data-driven solutions.
-              My interests span machine learning, computer vision, data
-              analytics and turning complex problems into practical technology.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#projects"
-                className="rounded-xl bg-cyan-400 px-7 py-4 text-sm font-bold text-[#061016] transition hover:-translate-y-1 hover:bg-cyan-300"
-              >
-                Explore my work ↗
-              </a>
-              <a
-                href="mailto:saleekalig@gmail.com"
-                className="rounded-xl border border-white/15 px-7 py-4 text-sm font-semibold transition hover:border-cyan-400/50 hover:text-cyan-300"
-              >
-                Get in touch
-              </a>
-            </div>
-
-            <div className="mt-10 flex flex-wrap gap-7 text-sm text-slate-500">
-              <a
-                href="https://github.com/saleekali"
-                target="_blank"
-                rel="noreferrer"
-                className="transition hover:text-cyan-300"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.linkedin.com/in/saleek-ali-vallikkad-a27147281/"
-                target="_blank"
-                rel="noreferrer"
-                className="transition hover:text-cyan-300"
-              >
-                LinkedIn ↗
-              </a>
-              <a
-                href="mailto:saleekalig@gmail.com"
-                className="transition hover:text-cyan-300"
-              >
-                Email ↗
-              </a>
-            </div>
+          <div className="nav-links">
+            {navigation.map(([label, href]) => (
+              <Link href={href} key={label}>
+                {label}
+              </Link>
+            ))}
           </div>
 
-          {/* Profile */}
-          <div className="mx-auto w-full max-w-[390px]">
-            <div className="relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-cyan-400/20 via-[#111827] to-blue-500/10 p-3 shadow-2xl shadow-cyan-950/30">
-              <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-cyan-400/[0.07] blur-3xl" />
+          <a className="nav-cta" href="mailto:saleekalig@gmail.com">
+            LET&apos;S TALK <span>↗</span>
+          </a>
+        </nav>
+
+        <div className="mobile-nav">
+          {navigation.map(([label, href]) => (
+            <Link href={href} key={label}>
+              {label}
+            </Link>
+          ))}
+        </div>
+      </header>
+
+      <section className="hero section-container">
+        <div className="hero-content reveal">
+          <div className="availability">
+            <span className="status-dot" />
+            M.SC. DATA SCIENCE <span className="availability-divider">/</span> GERMANY
+          </div>
+
+          <p className="eyebrow hero-eyebrow">HELLO, I&apos;M SALEEK ALI</p>
+
+          <h1 className="hero-title">
+            Building the
+            <br />
+            <span className="gradient-text">intelligent</span>
+            <br />
+            future<span className="title-dot">.</span>
+          </h1>
+
+          <h2 className="hero-role">
+            AI/ML Engineer <span>·</span> Data Scientist
+          </h2>
+
+          <p className="hero-description">
+            I build intelligent applications and data-driven solutions.
+            My interests span machine learning, computer vision, data
+            analytics and turning complex problems into practical technology.
+          </p>
+
+          <div className="hero-actions">
+            <a href="#projects" className="button-primary">
+              Explore my work <span>↗</span>
+            </a>
+            <a href="mailto:saleekalig@gmail.com" className="button-secondary">
+              Get in touch
+            </a>
+          </div>
+
+          <div className="social-links">
+            <a href="https://github.com/saleekali" target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/saleek-ali-vallikkad-a27147281/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+            <a href="mailto:saleekalig@gmail.com">Email ↗</a>
+          </div>
+
+          <div className="hero-scroll">
+            <span className="scroll-line" />
+            SCROLL TO EXPLORE
+          </div>
+        </div>
+
+        <div className="hero-visual reveal reveal-delay">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="profile-glow" />
+
+          <div className="profile-card">
+            <div className="profile-card-top">
+              <span>PROFILE / 001</span>
+              <span className="profile-indicator">● ONLINE</span>
+            </div>
+
+            <div className="profile-image-wrap">
               <Image
                 src="/images/profile.jpg"
                 alt="Saleek Ali Vallikkad"
                 width={780}
                 height={975}
                 priority
-                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+                className="profile-image"
               />
-              <div className="px-4 py-6">
-                <p className="text-xl font-bold">Saleek Ali Vallikkad</p>
-                <p className="mt-2 text-sm text-slate-400">
-                  Artificial Intelligence · Data · Technology
-                </p>
-              </div>
             </div>
-            <p className="mt-6 text-center text-xs tracking-[0.2em] text-slate-600">
-              BASED IN GERMANY
+
+            <div className="profile-card-bottom">
+              <div>
+                <h3>Saleek Ali Vallikkad</h3>
+                <p>AI · DATA · TECHNOLOGY</p>
+              </div>
+              <span className="profile-arrow">↗</span>
+            </div>
+          </div>
+
+          <div className="floating-label floating-label-top">
+            <span className="floating-icon">✳</span>
+            MACHINE LEARNING
+          </div>
+          <div className="floating-label floating-label-bottom">
+            <span className="floating-icon">⌘</span>
+            DATA SCIENCE
+          </div>
+          <p className="visual-caption">BASED IN GERMANY / 2026</p>
+        </div>
+      </section>
+
+      <section className="metrics-strip">
+        <div className="metrics-container">
+          {[
+            ["01", "Professional AI/ML experience"],
+            ["09", "Listed projects"],
+            ["M.SC.", "Data Science"],
+            ["AI + DATA", "Core interests"],
+          ].map(([value, label]) => (
+            <div className="metric-item" key={label}>
+              <p>{value}</p>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="content-section section-container">
+        <SectionHeading
+          number="01"
+          eyebrow="ABOUT ME"
+          title={<>Curiosity meets <span>technology.</span></>}
+          description="A data science postgraduate with an engineering background and a passion for building useful intelligent systems."
+        />
+
+        <div className="about-grid">
+          <div className="about-statement">
+            <span className="quote-mark">“</span>
+            <p>
+              Technology becomes powerful when intelligence meets real-world
+              problems.
             </p>
           </div>
-        </section>
 
-        {/* Highlights */}
-        <section className="border-y border-white/[0.07] bg-white/[0.02]">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-10 md:grid-cols-4">
-            {[
-              ["01", "Professional AI/ML experience"],
-              ["09", "Listed projects"],
-              ["M.Sc.", "Data Science"],
-              ["AI + DATA", "Core interests"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <p className="text-3xl font-black tracking-tight text-cyan-300">
-                  {value}
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-500">{label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* About */}
-        <section id="about" className="scroll-mt-28 mx-auto max-w-7xl px-6 py-28">
-          <SectionHeading
-            eyebrow="01 / ABOUT"
-            title="Curiosity meets technology."
-            description="A data science postgraduate with an engineering background and a passion for building useful intelligent systems."
-          />
-
-          <div className="grid gap-8 md:grid-cols-2">
-            <p className="leading-8 text-slate-400">
+          <div className="about-copy">
+            <p>
               I am pursuing an M.Sc. in Data Science at the University of
               Europe for Applied Sciences in Germany. My undergraduate
               background is in Artificial Intelligence and Data Science.
             </p>
-            <p className="leading-8 text-slate-400">
+            <p>
               I enjoy working across the data and AI lifecycle — from
               collecting and preparing data to developing machine learning
               workflows, exploring computer vision and building practical
               applications.
             </p>
+            <a href="#experience" className="text-link">
+              Discover my experience <span>↗</span>
+            </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Experience */}
-        <section
-          id="experience"
-          className="scroll-mt-28 border-y border-white/[0.07] bg-white/[0.02]"
-        >
-          <div className="mx-auto max-w-7xl px-6 py-28">
-            <SectionHeading
-              eyebrow="02 / EXPERIENCE"
-              title="Experience that builds perspective."
-              description="Professional experience in artificial intelligence and machine learning."
-            />
-
-            <article className="max-w-4xl rounded-3xl border border-white/10 bg-[#0d1119] p-8 sm:p-10">
-              <div className="flex flex-wrap items-start justify-between gap-5">
-                <div>
-                  <p className="text-xs font-bold tracking-[0.2em] text-cyan-300">
-                    ORBTRIX · BENGALURU, INDIA
-                  </p>
-                  <h3 className="mt-4 text-2xl font-bold">AI/ML Engineer</h3>
-                </div>
-                <span className="rounded-full border border-white/10 px-4 py-2 text-xs text-slate-400">
-                  Jan 2026 — Aug 2026
-                </span>
-              </div>
-              <p className="mt-7 max-w-3xl leading-8 text-slate-400">
-                Worked on Satellite AI — Cloud Removal, involving satellite
-                image processing, cloud-mask generation and image
-                reconstruction workflows.
-              </p>
-              <Link
-                href="/projects/satellite-ai"
-                className="mt-7 inline-block text-sm font-bold text-cyan-300 hover:text-white"
-              >
-                View related project ↗
-              </Link>
-            </article>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="scroll-mt-28 mx-auto max-w-7xl px-6 py-28">
+      <section id="experience" className="content-section section-muted">
+        <div className="section-container">
           <SectionHeading
-            eyebrow="03 / SELECTED WORK"
-            title="Things I've built."
-            description="A selection of projects across artificial intelligence, data science, computer vision and engineering."
+            number="02"
+            eyebrow="EXPERIENCE"
+            title={<>Experience that builds <span>perspective.</span></>}
+            description="Professional experience in artificial intelligence and machine learning."
           />
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.number}
-                className={`group rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 sm:p-8 ${
-                  project.featured
-                    ? "border-cyan-400/30 bg-gradient-to-br from-cyan-400/[0.09] to-blue-500/[0.04]"
-                    : "border-white/[0.08] bg-[#0d1119]"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-3xl font-black text-white/20">
-                    {project.number}
-                  </span>
-                  {project.featured && (
-                    <span className="rounded-full border border-cyan-400/30 px-3 py-1 text-[10px] font-bold tracking-wider text-cyan-300">
-                      FEATURED PROJECT
-                    </span>
-                  )}
+          <article className="experience-card">
+            <div className="experience-top">
+              <div>
+                <p className="card-kicker">ORBTRIX / BENGALURU, INDIA</p>
+                <h3>AI/ML Engineer</h3>
+              </div>
+              <span className="date-pill">JAN 2026 — AUG 2026</span>
+            </div>
+
+            <div className="experience-divider" />
+
+            <p className="experience-description">
+              Worked on Satellite AI — Cloud Removal, involving satellite
+              image processing, cloud-mask generation and image
+              reconstruction workflows.
+            </p>
+
+            <div className="experience-tags">
+              {["Python", "OpenCV", "Rasterio", "NumPy", "FastAPI"].map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+
+            <Link href="/projects/satellite-ai" className="text-link">
+              View related project <span>↗</span>
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" className="content-section section-container">
+        <SectionHeading
+          number="03"
+          eyebrow="SELECTED WORK"
+          title={<>Ideas transformed into <span>projects.</span></>}
+          description="A selection of projects across artificial intelligence, data science, computer vision and engineering."
+        />
+
+        <div className="project-toolbar">
+          <span>PROJECT ARCHIVE</span>
+          <span>09 PROJECTS / 2026</span>
+        </div>
+
+        <div className="projects-grid">
+          {projects.map((project) => (
+            <article
+              key={project.number}
+              className={`project-card ${project.featured ? "project-featured" : ""}`}
+            >
+              <div className="project-topline">
+                <span className="project-number">{project.number}</span>
+                {project.featured ? (
+                  <span className="featured-label">✳ FEATURED</span>
+                ) : (
+                  <span className="project-cross">↗</span>
+                )}
+              </div>
+
+              <p className="project-category">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className="project-description">{project.description}</p>
+
+              <div className="project-tags">
+                {project.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+
+              <div className="project-footer">
+                {project.href ? (
+                  <Link href={project.href}>
+                    EXPLORE CASE STUDY <span>↗</span>
+                  </Link>
+                ) : project.github ? (
+                  <a href={project.github} target="_blank" rel="noreferrer">
+                    VIEW ON GITHUB <span>↗</span>
+                  </a>
+                ) : (
+                  <a href="https://github.com/saleekali" target="_blank" rel="noreferrer">
+                    EXPLORE GITHUB <span>↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="all-projects-link">
+          <a href="https://github.com/saleekali" target="_blank" rel="noreferrer">
+            EXPLORE MORE ON GITHUB <span>↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="skills" className="content-section section-muted">
+        <div className="section-container">
+          <SectionHeading
+            number="04"
+            eyebrow="TECHNICAL SKILLS"
+            title={<>My technical <span>toolkit.</span></>}
+            description="Tools and technologies explored through professional, academic and personal projects."
+          />
+
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <article className="skill-card" key={group.title}>
+                <div className="skill-card-heading">
+                  <span>{group.number}</span>
+                  <span className="skill-symbol">✳</span>
                 </div>
-                <p className="mt-8 text-[10px] font-bold tracking-[0.2em] text-cyan-400">
-                  {project.category}
-                </p>
-                <h3 className="mt-3 text-xl font-bold transition group-hover:text-cyan-300">
-                  {project.title}
-                </h3>
-                <p className="mt-4 min-h-[90px] text-sm leading-7 text-slate-400">
-                  {project.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-slate-400"
-                    >
-                      {tag}
-                    </span>
+                <h3>{group.title}</h3>
+                <p>{group.description}</p>
+                <div className="skill-list">
+                  {group.skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
                   ))}
-                </div>
-                <div className="mt-7 border-t border-white/[0.08] pt-5">
-                  {project.href ? (
-                    <Link
-                      href={project.href}
-                      className="text-sm font-bold text-cyan-300 hover:text-white"
-                    >
-                      Explore case study ↗
-                    </Link>
-                  ) : project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm font-bold text-slate-300 hover:text-cyan-300"
-                    >
-                      View project on GitHub ↗
-                    </a>
-                  ) : (
-                    <a
-                      href="https://github.com/saleekali"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm font-bold text-slate-300 hover:text-cyan-300"
-                    >
-                      Explore GitHub ↗
-                    </a>
-                  )}
                 </div>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Skills */}
-        <section
-          id="skills"
-          className="scroll-mt-28 border-y border-white/[0.07] bg-white/[0.02]"
-        >
-          <div className="mx-auto max-w-7xl px-6 py-28">
-            <SectionHeading
-              eyebrow="04 / TECHNICAL SKILLS"
-              title="My technical toolkit."
-              description="Tools and technologies explored through professional, academic and personal projects."
-            />
+      <section id="education" className="content-section section-container">
+        <SectionHeading
+          number="05"
+          eyebrow="EDUCATION"
+          title={<>The foundation behind <span>the work.</span></>}
+          description="Academic background in artificial intelligence, data science and engineering."
+        />
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div
-                  key={group.title}
-                  className="rounded-2xl border border-white/[0.08] bg-[#0d1119] p-7"
-                >
-                  <h3 className="mb-6 font-bold">{group.title}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-slate-300"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Education */}
-        <section
-          id="education"
-          className="scroll-mt-28 mx-auto max-w-7xl px-6 py-28"
-        >
-          <SectionHeading
-            eyebrow="05 / EDUCATION"
-            title="Academic foundation."
+        <div className="education-grid">
+          <EducationCard
+            number="01"
+            degree="M.Sc. Data Science"
+            institution="University of Europe for Applied Sciences"
+            location="Potsdam, Germany"
+            period="September 2026 — September 2028"
           />
+          <EducationCard
+            number="02"
+            degree="B.Tech. Artificial Intelligence and Data Science"
+            institution="Dhanalakshmi Srinivasan Engineering College"
+            location="Tamil Nadu, India"
+            period="2020 — 2024"
+            grade="7.14 / 10"
+          />
+        </div>
+      </section>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <EducationCard
-              degree="M.Sc. Data Science"
-              institution="University of Europe for Applied Sciences"
-              location="Potsdam, Germany"
-              period="September 2026 — September 2028"
-            />
-            <EducationCard
-              degree="B.Tech. Artificial Intelligence and Data Science"
-              institution="Dhanalakshmi Srinivasan Engineering College"
-              location="Tamil Nadu, India"
-              period="2020 — 2024"
-              grade="7.14 / 10"
-            />
-          </div>
-        </section>
+      <section id="contact" className="contact-section section-container">
+        <div className="contact-panel">
+          <div className="contact-decoration contact-decoration-one" />
+          <div className="contact-decoration contact-decoration-two" />
 
-        {/* Contact */}
-        <section id="contact" className="scroll-mt-28 px-6 pb-24">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-cyan-400/20 bg-gradient-to-br from-cyan-400/[0.10] via-[#101722] to-blue-500/[0.08] px-7 py-20 text-center sm:px-16">
-            <p className="text-xs font-bold tracking-[0.3em] text-cyan-300">
-              06 / CONTACT
-            </p>
-            <h2 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl">
-              Let's build something
-              <span className="block text-cyan-300">meaningful.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl leading-8 text-slate-400">
-              Interested in AI, data science, technology or a potential
-              collaboration? I'd be happy to connect.
-            </p>
+          <p className="section-eyebrow">06 / CONTACT</p>
+          <p className="contact-overline">HAVE A PROJECT IN MIND?</p>
+
+          <h2>
+            Let&apos;s build
+            <br />
+            something <span>meaningful.</span>
+          </h2>
+
+          <p className="contact-description">
+            Interested in AI, data science, technology or a potential
+            collaboration? I&apos;d be happy to connect.
+          </p>
+
+          <a className="button-primary contact-button" href="mailto:saleekalig@gmail.com">
+            Start a conversation <span>↗</span>
+          </a>
+
+          <div className="contact-details">
+            <a href="mailto:saleekalig@gmail.com">saleekalig@gmail.com</a>
+            <a href="https://github.com/saleekali" target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
             <a
-              href="mailto:saleekalig@gmail.com"
-              className="mt-9 inline-flex rounded-xl bg-cyan-400 px-8 py-4 text-sm font-bold text-[#061016] transition hover:-translate-y-1 hover:bg-cyan-300"
+              href="https://www.linkedin.com/in/saleek-ali-vallikkad-a27147281/"
+              target="_blank"
+              rel="noreferrer"
             >
-              Start a conversation ↗
+              LinkedIn ↗
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Footer */}
-        <footer className="border-t border-white/[0.07] px-6 py-9">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center sm:flex-row">
-            <p className="text-sm text-slate-500">
-              © 2026 Saleek Ali Vallikkad. All rights reserved.
-            </p>
-            <div className="flex gap-6 text-sm text-slate-500">
-              <a
-                href="https://github.com/saleekali"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-300"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/saleek-ali-vallikkad-a27147281/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-300"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="mailto:saleekalig@gmail.com"
-                className="hover:text-cyan-300"
-              >
-                Email
-              </a>
-            </div>
-          </div>
-        </footer>
-      </div>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <Link href="#home" className="brand">
+            SALEEK<span>.</span>
+          </Link>
+          <p>© 2026 Saleek Ali Vallikkad. All rights reserved.</p>
+          <a href="#home">BACK TO TOP ↑</a>
+        </div>
+      </footer>
     </main>
   );
 }
 
 function SectionHeading({
+  number,
   eyebrow,
   title,
   description,
 }: {
+  number: string;
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
 }) {
   return (
-    <div className="mb-12">
-      <p className="mb-4 text-xs font-bold tracking-[0.25em] text-cyan-400">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl font-black tracking-tight sm:text-5xl">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-5 max-w-2xl leading-8 text-slate-400">
-          {description}
-        </p>
-      )}
+    <div className="section-heading reveal">
+      <div className="section-heading-label">
+        <span>{number}</span>
+        <p>{eyebrow}</p>
+      </div>
+      <h2>{title}</h2>
+      {description && <p className="section-description">{description}</p>}
     </div>
   );
 }
 
 function EducationCard({
+  number,
   degree,
   institution,
   location,
   period,
   grade,
 }: {
+  number: string;
   degree: string;
   institution: string;
   location: string;
@@ -579,12 +558,16 @@ function EducationCard({
   grade?: string;
 }) {
   return (
-    <article className="rounded-2xl border border-white/[0.08] bg-[#0d1119] p-8">
-      <p className="text-xs font-semibold text-cyan-300">{period}</p>
-      <h3 className="mt-5 text-xl font-bold">{degree}</h3>
-      <p className="mt-4 text-slate-300">{institution}</p>
-      <p className="mt-2 text-sm text-slate-500">{location}</p>
-      {grade && <p className="mt-4 text-sm text-slate-400">Grade: {grade}</p>}
+    <article className="education-card">
+      <div className="education-top">
+        <span>{number} / EDUCATION</span>
+        <span className="education-icon">↗</span>
+      </div>
+      <p className="education-period">{period}</p>
+      <h3>{degree}</h3>
+      <p className="education-institution">{institution}</p>
+      <p className="education-location">{location}</p>
+      {grade && <p className="education-grade">GRADE: {grade}</p>}
     </article>
   );
 }
